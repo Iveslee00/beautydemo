@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estée Lauder 520 特輯</title>
+  <style>
+    /* ===== RESET ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Helvetica Neue', Arial, 'PingFang TC', 'Microsoft JhengHei', sans-serif; color: #1a1a1a; background: #fff; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ===== SECTION COMMON ===== */
+    .section { padding: 48px 24px; }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+    .section-title {
+      text-align: center;
+      font-size: clamp(20px, 3vw, 28px);
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+    .section-subtitle {
+      text-align: center;
+      font-size: clamp(13px, 1.5vw, 15px);
+      color: #666;
+      margin-bottom: 36px;
+    }
+
+    /* ===== HERO BANNER ===== */
+    .hero {
+      position: relative;
+      width: 100%;
+      min-height: 420px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 8%;
+    }
+    .hero img.hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 44px 0;
+      max-width: 460px;
+      text-align: left;
+      color: #fff;
+    }
+    /* 小標題 */
+    .kv-small {
+      display: block;
+      font-size: 12px;
+      font-weight: 300;
+      letter-spacing: 0.22em;
+      color: rgba(255,255,255,0.82);
+      margin-bottom: 14px;
+    }
+    /* 大標題 */
+    .hero-headline {
+      margin: 0 0 14px;
+      white-space: nowrap;
+      font-size: clamp(28px, 4.5vw, 56px);
+      line-height: 1.2;
+    }
+    .hl-thin {
+      font-weight: 200;
+      letter-spacing: 0.06em;
+      color: #fff;
+    }
+    .hl-bold {
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #fff;
+    }
+    /* 副標題 */
+    .kv-caption {
+      font-size: clamp(12px, 1.2vw, 14px);
+      font-weight: 300;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.86);
+      line-height: 1.85;
+      margin: 12px 0 28px;
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-block;
+      padding: 11px 32px;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      border: 1px solid #1a1a1a;
+      color: #1a1a1a;
+      background: transparent;
+      cursor: pointer;
+      transition: background 0.25s, color 0.25s;
+    }
+    .btn:hover { background: #1a1a1a; color: #fff; }
+    .btn-dark {
+      background: #1a1a1a;
+      color: #fff;
+      border-color: #1a1a1a;
+    }
+    .btn-dark:hover { background: #444; border-color: #444; }
+    .btn-white {
+      display: inline-block;
+      padding: 10px 30px;
+      border: 1px solid #fff;
+      color: #fff;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      transition: background 0.25s, color 0.25s;
+    }
+    .btn-white:hover { background: #fff; color: #7b5b8a; }
+
+    /* ===== PRODUCT CAROUSEL ===== */
+    .carousel-wrap { position: relative; padding: 0 24px; }
+    .carousel-track-outer { overflow: hidden; }
+    .carousel-track {
+      display: flex;
+      gap: 20px;
+      transition: transform 0.4s ease;
+      will-change: transform;
+    }
+    .product-card {
+      flex: 0 0 calc(25% - 15px);
+      min-width: 0;
+    }
+    .product-card-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background: #f5f5f5;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .product-card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+    .product-card-img-wrap:hover img { transform: scale(1.04); }
+    .product-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 11px;
+      background: #c8a876;
+      color: #fff;
+      padding: 3px 10px;
+      letter-spacing: 0.05em;
+      z-index: 1;
+    }
+    .product-stars { color: #c09d5a; font-size: 13px; margin-bottom: 4px; }
+    .product-review { color: #888; font-size: 12px; margin-left: 4px; }
+    .product-name-en { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+    .product-name-zh { font-size: 13px; color: #555; margin-bottom: 8px; line-height: 1.5; }
+    .product-price { font-size: 13px; color: #1a1a1a; margin-bottom: 12px; }
+
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-80%);
+      width: 40px;
+      height: 40px;
+      background: #fff;
+      border: 1px solid #ccc;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: #333;
+      z-index: 5;
+      transition: background 0.2s, border-color 0.2s;
+      user-select: none;
+    }
+    .carousel-btn:hover { background: #f5f5f5; border-color: #999; }
+    .carousel-btn.prev { left: -4px; }
+    .carousel-btn.next { right: -4px; }
+
+    /* ===== FULL BANNER — 36H KV ===== */
+    .full-banner {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+    }
+    .full-banner img.full-banner-bg {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center top;
+    }
+    .full-banner-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 8%;
+    }
+    .full-banner-text {
+      text-align: left;
+      color: #fff;
+      max-width: 460px;
+    }
+    /* 小標題 tag */
+    .kv-tag {
+      display: block;
+      font-size: 12px;
+      font-weight: 300;
+      letter-spacing: 0.22em;
+      color: rgba(255,255,255,0.82);
+      margin-bottom: 14px;
+    }
+    /* 大標題 — 與 hero headline 同比例 */
+    .kv-num {
+      font-size: clamp(28px, 4.5vw, 56px);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      color: #fff;
+      margin-bottom: 14px;
+      white-space: nowrap;
+    }
+    /* 副標題 — 與 kv-caption 同比例 */
+    .kv-subtitle {
+      font-size: clamp(12px, 1.2vw, 14px);
+      font-weight: 300;
+      letter-spacing: 0.1em;
+      line-height: 1.85;
+      color: rgba(255,255,255,0.86);
+      margin-bottom: 32px;
+    }
+    @media (max-width: 768px) {
+      .full-banner-overlay {
+        justify-content: flex-end;
+        align-items: flex-end;
+        padding: 28px 5%;
+        background: linear-gradient(to top, rgba(0,0,0,0.42) 0%, transparent 58%);
+      }
+      .full-banner-text { max-width: 90%; }
+      .kv-num { font-size: clamp(22px, 7vw, 36px); }
+    }
+
+    /* ===== PROMO BANNER ===== */
+    .promo-banner {
+      position: relative;
+      min-height: 300px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .promo-banner img.promo-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .promo-banner-content {
+      position: relative;
+      z-index: 2;
+      margin-left: auto;
+      max-width: 400px;
+      background: rgba(255, 255, 255, 0.92);
+      padding: 40px 44px;
+      margin-right: 8%;
+    }
+    .promo-banner-content h3 {
+      font-size: clamp(15px, 2vw, 20px);
+      font-weight: 400;
+      line-height: 1.7;
+      margin-bottom: 24px;
+      color: #1a1a1a;
+    }
+
+    /* ===== FEATURE SECTION ===== */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+    }
+    .feature-item { text-align: center; }
+    .feature-item img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      margin-bottom: 16px;
+    }
+    .feature-item h4 {
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 6px;
+      letter-spacing: 0.04em;
+    }
+    .feature-item p {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    /* ===== CATEGORY GRID ===== */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 24px;
+    }
+    .category-item {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .category-item img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+      display: block;
+    }
+    .category-item:hover img { transform: scale(1.05); }
+    .category-label {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255, 255, 255, 0.9);
+      padding: 7px 22px;
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+      font-weight: 400;
+    }
+
+    /* ===== BENEFITS SECTION ===== */
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+    }
+    .benefit-card { text-align: center; }
+    .benefit-card img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      margin-bottom: 16px;
+    }
+    .benefit-card h4 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      letter-spacing: 0.04em;
+    }
+    .benefit-card p {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+    .benefit-card .link {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: #333;
+      border-bottom: 1px solid #333;
+      padding-bottom: 2px;
+      transition: opacity 0.2s;
+    }
+    .benefit-card .link:hover { opacity: 0.6; }
+
+    /* ===== DIVIDER ===== */
+    .section-divider { border: none; border-top: 1px solid #e8e8e8; }
+
+    /* ===== RWD — Tablet ===== */
+    @media (max-width: 1024px) {
+      .product-card { flex: 0 0 calc(50% - 10px); }
+      .feature-grid { grid-template-columns: repeat(2, 1fr); }
+      .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* ===== RWD — Mobile ===== */
+    @media (max-width: 768px) {
+      .section { padding: 36px 16px; }
+      .carousel-wrap { padding: 0 16px; }
+
+      .hero { min-height: 260px; padding-right: 5%; }
+      .hero-content { padding: 28px 0; max-width: 82%; }
+
+      .split-banner { flex-direction: column; min-height: auto; }
+      .split-banner-img { flex: none; height: 260px; }
+      .split-banner-text { flex: none; padding: 36px 24px; }
+
+      .promo-banner { flex-direction: column; min-height: auto; }
+      .promo-banner img.promo-bg { position: static; height: 200px; }
+      .promo-banner-content {
+        margin: 0;
+        padding: 28px 24px;
+        max-width: 100%;
+      }
+
+      .category-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 520px) {
+      .product-card { flex: 0 0 calc(50% - 10px); }
+      .feature-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+      .benefits-grid { grid-template-columns: 1fr; }
+      .carousel-btn { width: 32px; height: 32px; font-size: 16px; }
+      .hero-headline { font-size: clamp(22px, 7vw, 36px); }
+      .kv-num { font-size: clamp(56px, 16vw, 80px); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ① HERO BANNER -->
+  <section class="hero">
+    <img class="hero-bg" src="images/10011.jpg" alt="由你定義的520 Banner" />
+    <div class="hero-content">
+      <p class="kv-small">線上獨家</p>
+      <h1 class="hero-headline">
+        <span class="hl-thin">由你定義的</span>
+        <span class="hl-bold">「520」</span>
+      </h1>
+      <p class="kv-caption">選購工作坊產品，可累上升優惠</p>
+      <a href="#" class="btn-white">立即購買</a>
+    </div>
+  </section>
+
+  <!-- ② PRODUCT CAROUSEL — 520 精選 -->
+  <section class="section">
+    <div class="section-inner">
+      <h2 class="section-title">由你定義的「520」</h2>
+      <p class="section-subtitle">選購工作坊產品，可累上升優惠</p>
+      <div class="carousel-wrap" id="carousel1">
+        <button class="carousel-btn prev" aria-label="上一組" data-carousel="carousel1" data-dir="-1">&#8249;</button>
+        <div class="carousel-track-outer">
+          <div class="carousel-track" id="track1">
+
+            <div class="product-card">
+              <div class="product-card-img-wrap">
+                <img src="images/10012.jpg" alt="Advanced Night Repair" />
+              </div>
+              <div class="product-stars">&#9733;&#9733;&#9733;&#9733;&#9733; <span class="product-review">(845)</span></div>
+              <p class="product-name-en">Advanced Night Repair</p>
+              <p class="product-name-zh">特潤超修全方位修護露</p>
+              <p class="product-price">NT$800 ~ NT$6,200</p>
+              <a href="#" class="btn">立即選購</a>
+            </div>
+
+            <div class="product-card">
+              <div class="product-card-img-wrap">
+                <img src="images/10013.jpg" alt="Micro Essence" />
+              </div>
+              <div class="product-stars">&#9733;&#9733;&#9733;&#9733;&#9733; <span class="product-review">(342)</span></div>
+              <p class="product-name-en">Micro Essence</p>
+              <p class="product-name-zh">微分子肌底原生露</p>
+              <p class="product-price">NT$300 ~ NT$5,400</p>
+              <a href="#" class="btn">立即選購</a>
+            </div>
+
+            <div class="product-card">
+              <div class="product-card-img-wrap">
+                <img src="images/10014.jpg" alt="Revitalizing Supreme+" />
+              </div>
+              <div class="product-stars">&#9733;&#9733;&#9733;&#9733;&#9733; <span class="product-review">(516)</span></div>
+              <p class="product-name-en">Revitalizing Supreme+</p>
+              <p class="product-name-zh">年輕無敵修護霜</p>
+              <p class="product-price">NT$1,100 ~ NT$4,800</p>
+              <a href="#" class="btn">立即選購</a>
+            </div>
+
+            <div class="product-card">
+              <div class="product-card-img-wrap">
+                <img src="images/10018.png" alt="新品" class="product-badge-img" style="position:absolute;top:8px;left:8px;width:52px;height:auto;z-index:1;pointer-events:none;" />
+                <img src="images/10020.jpg" alt="粉持久柔焦氣墊粉餅" />
+              </div>
+              <p class="product-name-en">Double Wear</p>
+              <p class="product-name-zh">粉持久柔焦氣墊粉餅</p>
+              <p class="product-price">NT$2,450</p>
+              <a href="#" class="btn">立即選購</a>
+            </div>
+
+          </div>
+        </div>
+        <button class="carousel-btn next" aria-label="下一組" data-carousel="carousel1" data-dir="1">&#8250;</button>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider" />
+
+  <!-- ③ FULL BANNER — 36H 粉持久 -->
+  <div class="full-banner">
+    <img class="full-banner-bg" src="images/10015.jpg" alt="36H 粉持久系列商品" />
+    <div class="full-banner-overlay">
+      <div class="full-banner-text">
+        <p class="kv-tag">全新升級粉持久 曠日登場！</p>
+        <div class="kv-num">36H</div>
+        <p class="kv-subtitle">全膚質持妝，無瑕不偽妝，<br>真肌霧透光</p>
+        <a href="#" class="btn-white">立即購買</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ④ PRODUCT CAROUSEL — 粉持久效底妝必備 -->
+  <section class="section">
+    <div class="section-inner">
+      <h2 class="section-title">粉持久效底妝必備</h2>
+      <p class="section-subtitle">嚴選粉底・提升・給你無限完美底氣</p>
+      <div class="carousel-wrap" id="carousel2">
+        <button class="carousel-btn prev" aria-label="上一組" data-carousel="carousel2" data-dir="-1">&#8249;</button>
+        <div class="carousel-track-outer">
+          <div class="carousel-track" id="track2">
+
+            <div class="product-card">
+              <div class="product-card-img-wrap">
+                <img src="images/10016.jpg" alt="Double Wear粉底液" />
+              </div>
+              <div class="product-stars">&#9733;&#9733;&#9733;&#9733;&#9733; <span class="product-review">(1.2k)</span></div>
+              <p class="product-name-en">Double Wear</p>
+              <p class="product-name-zh">粉持久極致完美持妝粉底 SPF50/PA+++</p>
+              <p class="product-price">NT$3,450</p>
+              <a href="#" class="btn">立即選購</a>
+            </div>
+
+            <div class="product-card">
+              <div class="product-card-img-wrap">
+                <img src="images/10019.jpg" alt="Double Wear控油粉餅" />
+              </div>
+              <div class="product-stars">&#9733;&#9733;&#9733;&#9733;&#9733; <span class="product-review">(890)</span></div>
+              <p class="product-name-en">Double Wear</p>
+              <p class="product-name-zh">粉持久柔焦控油粉餅</p>
+              <p class="product-price">NT$3,400</p>
+              <a href="#" class="btn">立即選購</a>
+            </div>
+
+            <div class="product-card">
+              <div class="product-card-img-wrap">
+                <img src="images/10006.jpg" alt="Double Wear氣墊粉餅" />
+              </div>
+              <div class="product-stars">&#9733;&#9733;&#9733;&#9733;&#9733; <span class="product-review">(673)</span></div>
+              <p class="product-name-en">Double Wear</p>
+              <p class="product-name-zh">粉持久完美線控氣墊粉餅 SPF40/PA+++</p>
+              <p class="product-price">NT$1,800 ~ NT$3,400</p>
+              <a href="#" class="btn">立即選購</a>
+            </div>
+
+            <div class="product-card">
+              <div class="product-card-img-wrap">
+                <img src="images/10021.jpg" alt="Double Wear柔焦粉底" />
+              </div>
+              <div class="product-stars">&#9733;&#9733;&#9733;&#9733;&#9733; <span class="product-review">(421)</span></div>
+              <p class="product-name-en">Double Wear</p>
+              <p class="product-name-zh">粉持久毛孔隱形柔焦粉底</p>
+              <p class="product-price">NT$3,450</p>
+              <a href="#" class="btn">立即選購</a>
+            </div>
+
+            <div class="product-card">
+              <div class="product-card-img-wrap">
+                <img src="images/10022.jpg" alt="Double Wear亮采蜜粉" />
+              </div>
+              <div class="product-stars">&#9733;&#9733;&#9733;&#9733;&#9733; <span class="product-review">(318)</span></div>
+              <p class="product-name-en">Double Wear</p>
+              <p class="product-name-zh">粉持久亮采蜜粉</p>
+              <p class="product-price">NT$2,800</p>
+              <a href="#" class="btn">立即選購</a>
+            </div>
+
+            <div class="product-card">
+              <div class="product-card-img-wrap">
+                <img src="images/10026.jpg" alt="Double Wear 36H粉底" />
+              </div>
+              <div class="product-stars">&#9733;&#9733;&#9733;&#9733;&#9733; <span class="product-review">(256)</span></div>
+              <p class="product-name-en">Double Wear</p>
+              <p class="product-name-zh">粉持久長效定妝粉底 SPF10/PA++</p>
+              <p class="product-price">NT$3,450</p>
+              <a href="#" class="btn">立即選購</a>
+            </div>
+
+          </div>
+        </div>
+        <button class="carousel-btn next" aria-label="下一組" data-carousel="carousel2" data-dir="1">&#8250;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑤ PROMO BANNER — 限量好禮 -->
+  <div class="promo-banner">
+    <img class="promo-bg" src="images/10047.jpg" alt="限量禮品活動" />
+    <div class="promo-banner-content">
+      <h3>宜蘭限客獨享！<br>消費滿 NT$4,000，<br>加購滿 NT$4,500 的 4 件好禮</h3>
+      <a href="#" class="btn btn-dark">立即購買</a>
+    </div>
+  </div>
+
+  <!-- ⑥ FEATURE SECTION — 全新無瑕境界 -->
+  <section class="section" style="background:#fafafa;">
+    <div class="section-inner">
+      <h2 class="section-title">全新無瑕境界，#為更完美的你而生。</h2>
+      <p class="section-subtitle">全新來自「由內透光」的「NO底感」，36H自動補妝，結合高科技精萃，幫助平整肌膚紋理，展現第二層美肌效果。</p>
+      <div class="feature-grid">
+        <div class="feature-item">
+          <img src="images/10024.jpg" alt="由內透出的完美霧光" />
+          <h4>由內透出的完美霧光</h4>
+          <p>不飄浮・不厚重</p>
+        </div>
+        <div class="feature-item">
+          <img src="images/10025.jpg" alt="掌控自如第二層肌膚" />
+          <h4>掌控自如第二層肌膚</h4>
+          <p>不結塊・不黑眼</p>
+        </div>
+        <div class="feature-item">
+          <img src="images/10017.jpg" alt="透明度自由增量" />
+          <h4>透明度自由增量</h4>
+          <p>隨心調整，隨處適配</p>
+        </div>
+        <div class="feature-item">
+          <img src="images/10026.jpg" alt="36H長效妝效" />
+          <h4>36H長效妝效</h4>
+          <p>不移位・不假感</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑦ CATEGORY GRID -->
+  <div class="category-grid">
+    <div class="category-item">
+      <img src="images/10027.jpg" alt="高效保養" />
+      <span class="category-label">高效保養</span>
+    </div>
+    <div class="category-item">
+      <img src="images/10028.jpg" alt="粉底" />
+      <span class="category-label">粉底</span>
+    </div>
+    <div class="category-item">
+      <img src="images/10029.jpg" alt="香氛" />
+      <span class="category-label">香氛</span>
+    </div>
+  </div>
+
+  <!-- ⑧ BENEFITS SECTION — 應有盡有 -->
+  <section class="section">
+    <div class="section-inner">
+      <h2 class="section-title">應有盡有</h2>
+      <p class="section-subtitle">輕鬆游刃有餘底妝</p>
+      <div class="benefits-grid">
+
+        <div class="benefit-card">
+          <img src="images/10040.jpg" alt="首次惠顧專享" />
+          <h4>首次惠顧專享</h4>
+          <p>首次購買2件指定產品，立享折扣優惠，讓您輕鬆體驗頂級護膚與彩妝。</p>
+          <a href="#" class="link">立即購買</a>
+        </div>
+
+        <div class="benefit-card">
+          <img src="images/10030.jpg" alt="消費盈值" />
+          <h4>消費盈值</h4>
+          <p>消費NT$3,500以上即贈精選試用品組合，每次購物都是驚喜。</p>
+          <a href="#" class="link">立即購買</a>
+        </div>
+
+        <div class="benefit-card">
+          <img src="images/10032.jpg" alt="共享獎勵計劃" />
+          <h4>共享獎勵計劃</h4>
+          <p>推薦好友即可獲得專屬優惠回饋，與閨蜜一同享受美麗。</p>
+          <a href="#" class="link">立即購買</a>
+        </div>
+
+        <div class="benefit-card">
+          <img src="images/10033.jpg" alt="免費送及試用品" />
+          <h4>免費送及免費試用品</h4>
+          <p>消費滿NT$3,000即享免費送貨服務，並附贈精緻試用品。</p>
+          <a href="#" class="link">立即購買</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Per-carousel state
+      var state = {};
+
+      function getVisibleCount() {
+        var w = window.innerWidth;
+        if (w <= 1024) return 2;
+        return 4;
+      }
+
+      function getCardPlusGap(trackId) {
+        var track = document.getElementById(trackId);
+        var card = track && track.querySelector('.product-card');
+        if (!card) return 0;
+        // gap = 20px (matches CSS)
+        return card.offsetWidth + 20;
+      }
+
+      function getTotalCards(trackId) {
+        var track = document.getElementById(trackId);
+        return track ? track.querySelectorAll('.product-card').length : 0;
+      }
+
+      function updateTrack(carouselId) {
+        var trackId = 'track' + carouselId.replace('carousel', '');
+        var s = state[carouselId] || (state[carouselId] = { index: 0 });
+        var track = document.getElementById(trackId);
+        if (!track) return;
+        var cardW = getCardPlusGap(trackId);
+        track.style.transform = 'translateX(-' + (s.index * cardW) + 'px)';
+      }
+
+      function slide(carouselId, dir) {
+        var trackId = 'track' + carouselId.replace('carousel', '');
+        var s = state[carouselId] || (state[carouselId] = { index: 0 });
+        var total = getTotalCards(trackId);
+        var visible = getVisibleCount();
+        var maxIndex = Math.max(0, total - visible);
+        s.index = Math.min(Math.max(s.index + dir, 0), maxIndex);
+        updateTrack(carouselId);
+      }
+
+      // Bind carousel buttons via delegation
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest('.carousel-btn');
+        if (!btn) return;
+        var carouselId = btn.getAttribute('data-carousel');
+        var dir = parseInt(btn.getAttribute('data-dir'), 10);
+        if (carouselId && !isNaN(dir)) slide(carouselId, dir);
+      });
+
+      // Touch swipe support
+      var touchStartX = 0;
+      document.querySelectorAll('.carousel-track-outer').forEach(function (el) {
+        el.addEventListener('touchstart', function (e) {
+          touchStartX = e.touches[0].clientX;
+        }, { passive: true });
+        el.addEventListener('touchend', function (e) {
+          var dx = e.changedTouches[0].clientX - touchStartX;
+          var wrap = el.closest('.carousel-wrap');
+          if (!wrap) return;
+          var carouselId = wrap.id;
+          if (Math.abs(dx) > 40) slide(carouselId, dx < 0 ? 1 : -1);
+        }, { passive: true });
+      });
+
+      // Reset on resize
+      var resizeTimer;
+      window.addEventListener('resize', function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function () {
+          Object.keys(state).forEach(function (id) {
+            state[id].index = 0;
+            updateTrack(id);
+          });
+        }, 150);
+      });
+    })();
+  </script>
+
+</body>
+</html>
